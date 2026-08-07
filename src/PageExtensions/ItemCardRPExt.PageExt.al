@@ -32,6 +32,7 @@ pageextension 50300 "Item Card RP Ext" extends "Item Card"
                     Details: Text;
                     MsgTxt: Label 'Reorder Point for %1: %2 units.\Previous value: %3.\Result: %4%5\\Apply this value to the item?';
                     MsgPreviewTxt: Label 'Reorder Point for %1 would be: %2 units (preview only).\Previous value: %3.\Result: %4%5';
+                    MsgCannotTxt: Label 'Reorder Point for %1 cannot be calculated.\Previous value: %2 (unchanged).\Result: %3%4';
                 begin
                     Setup.GetSetup();
 
@@ -51,7 +52,12 @@ pageextension 50300 "Item Card RP Ext" extends "Item Card"
                             CurrPage.Update(false);
                         end;
                     end else
-                        Message(MsgPreviewTxt, Rec."No.", Format(Result), Format(Rec."Reorder Point"), Format(ResultCode), Details);
+                        if ResultCode = ResultCode::OK then
+                            // ResultCode OK but the field write is switched off in Setup: a genuine preview of a real number.
+                            Message(MsgPreviewTxt, Rec."No.", Format(Result), Format(Rec."Reorder Point"), Format(ResultCode), Details)
+                        else
+                            // No reliable result (insufficient data, no lead time, blocked, make-to-order): do not show a misleading "0 units".
+                            Message(MsgCannotTxt, Rec."No.", Format(Rec."Reorder Point"), Format(ResultCode), Details);
                 end;
             }
             action(ShowRPLog)
