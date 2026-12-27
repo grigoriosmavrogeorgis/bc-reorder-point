@@ -13,11 +13,11 @@ A free, MIT-licensed Business Central extension that calculates the **Reorder Po
 
 This is the third piece of a three-part replenishment set:
 
-- [bc-safety-stock](https://github.com/GmsoftLtd/bc-safety-stock) — how much buffer to hold (50100-50199)
-- [bc-eoq-calculator](https://github.com/GmsoftLtd/bc-eoq-calculator) — how much to order (50200-50299)
+- [bc-safety-stock](https://github.com/grigoriosmavrogeorgis/bc-safety-stock) — how much buffer to hold (50100-50199)
+- [bc-eoq-calculator](https://github.com/grigoriosmavrogeorgis/bc-eoq-calculator) — how much to order (50200-50299)
 - **bc-reorder-point** — when to order (50300-50399)
 
-…plus [bc-ValueEntryGL-Audit](https://github.com/GmsoftLtd/bc-ValueEntryGL-Audit) — inventory-to-G/L audit.
+…plus [bc-ValueEntryGL-Audit](https://github.com/grigoriosmavrogeorgis/bc-ValueEntryGL-Audit) — inventory-to-G/L audit.
 
 ---
 
@@ -72,7 +72,7 @@ and deliberately leaves make-to-order alone.
 
 ### From a packaged .app
 
-Releases (when available) at the [Releases page](https://github.com/GmsoftLtd/bc-reorder-point/releases).
+Releases (when available) at the [Releases page](https://github.com/grigoriosmavrogeorgis/bc-reorder-point/releases).
 
 ## Usage
 
@@ -143,7 +143,7 @@ Without parameters, all inventory items are processed (make-to-order items skipp
 ## Related
 
 - [Inside Business Central — blog](https://insidebusinesscentral.com)
-- Companion: [bc-safety-stock](https://github.com/GmsoftLtd/bc-safety-stock) and [bc-eoq-calculator](https://github.com/GmsoftLtd/bc-eoq-calculator)
+- Companion: [bc-safety-stock](https://github.com/grigoriosmavrogeorgis/bc-safety-stock) and [bc-eoq-calculator](https://github.com/grigoriosmavrogeorgis/bc-eoq-calculator)
 - Microsoft Learn: [Design details: Planning parameters](https://learn.microsoft.com/dynamics365/business-central/design-details-planning-parameters)
 
 ## License
